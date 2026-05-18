@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <h1> STUDENT FORM</h1>
+  <form>
+    <table border="1px" id="tab">
+      <tr>
+        <td>Name</td>
+        <td><input type="text" id="stName" required></td>
+      </tr>
+      <tr>
+        <td> Age</td>
+        <td><input type="number" id="age"></td>
+      </tr>
+      <tr>
+        <td>Gender</td>
+        <td><input type="radio" id="gender" name="gender" value="Male" required>Male<input type="radio" name="gender"
+            value="Female" required>Female
+        </td>
+      </tr>
+      <tr>
+        <td>Course</td>
+        <td><select id="course" required>
+            <option>All Course</option>
+            <option>java script</option>
+            <option>css</option>
+            <option>html</option>
+            <option>react</option>
+          </select></td>
+      </tr>
+      <tr>
+        <td>E-mail</td>
+        <td><input type="email" id="email" required></td>
+      </tr>
+      <tr>
+        <td><button type="button" onclick="stdetail(event)">save</button></td>
+      </tr>
+    </table>
+  </form>
+  <table id="td" border="1px">
+    <tr>
+      <td>Name</td>
+      <td>Age</td>
+      <td>Email</td>
+      <td>Course</td>
+      <td>Gender</td>
+      <td>Action</td>
+    </tr>
+  </table>
+</body>
+<script>
+  function stdetail(e) {
+
+    e.preventDefault();
+    var stName = document.getElementById("stName").value;
+    var stAge = document.getElementById("age").value;
+    var stEmail = document.getElementById("email").value;
+    var stCourse = document.getElementById("course").value;
+    var stGender = document.querySelector('input[name="gender"]:checked').value;
+    var table = document.getElementById("td")
+    var row = "<tr>" + "<td>" + stName + "</td>" +
+      "<td>" + stAge + "</td>" + "<td>"
+      + stEmail + "</td>" + "<td>" + stCourse +
+      "</td>" + "<td>" + stGender +
+      "</td>" + "<td>" + "<button onclick='del(event)'>" + "Delete" +
+      "</button>" + "</td>" + "</tr> "
+    table.innerHTML = table.innerHTML + row;
+    document.getElementById("stName").value = "";
+    document.getElementById("age").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("course").value = "";
+    document.getElementById("gender").checked = false;
+  document.getElementById("gender").checked = false;
+      
+  }
+  function del(e) {
+    e.target.parentElement.parentElement.remove();
+  }
+
+</script>
+
+</html>
